@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block titulo %}Dashboard de comercialización agrícola{% endblock %}
+
+{% block contenido %}
+    <div class="mb-3">
+        <h1 class="titulo-pagina">Examen Luis Roa</h1>
+        <h1 class="subtitulo">Dashboard de comercialización agrícola</h1>
+        <p class="text-muted mb-0">Ingresos, márgenes y cultivos más solicitados por sede.</p>
+    </div>
+
+    {% include "_filtros.html" %}
+    {% include "_kpis.html" %}
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <section class="panel h-100">
+                <h2 class="subtitulo">Ingresos y margen por ciudad</h2>
+                <div class="caja-grafico"><canvas id="grafico-ciudades"></canvas></div>
+            </section>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <section class="panel h-100">
+                <h2 class="subtitulo">Ingresos por categoría</h2>
+                <div class="caja-grafico"><canvas id="grafico-categorias"></canvas></div>
+            </section>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <section class="panel h-100">
+                <h2 class="subtitulo">Evolución mensual</h2>
+                <div class="caja-grafico"><canvas id="grafico-evolucion"></canvas></div>
+            </section>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <section class="panel h-100">
+                <h2 class="subtitulo">Top 5 cultivos más solicitados</h2>
+                <div class="caja-grafico"><canvas id="grafico-ranking"></canvas></div>
+            </section>
+        </div>
+    </div>
+
+    <section class="panel mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3">
+            <h2 class="subtitulo mb-2 mb-md-0">Registros de despachos</h2>
+            <div class="input-group buscador">
+                <div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-search"></i></span></div>
+                <input type="search" id="buscador" class="form-control"
+                       placeholder="Buscar por comprador, cultivo, ciudad, estado…">
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover tabla-datos mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Fecha</th><th>Comprador</th><th>Segmento</th><th>Cultivo</th>
+                        <th>Categoría</th><th>Sede</th><th class="text-right">Kilos</th>
+                        <th class="text-right">P. unit.</th><th class="text-right">Total</th><th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cuerpo"></tbody>
+            </table>
+        </div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mt-3">
+            <small id="tabla-info" class="text-muted mb-2 mb-md-0"></small>
+            <nav aria-label="Paginación de registros">
+                <ul class="pagination pagination-sm mb-0 flex-wrap" id="paginacion"></ul>
+            </nav>
+        </div>
+    </section>
+
+    <div id="cargando" class="cargando d-none"><div class="spinner-border text-success" role="status"></div></div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const URLS = {
+            dashboard: "{{ url_for('api_dashboard') }}",
+            registros: "{{ url_for('api_registros') }}",
+            pdf: "{{ url_for('exportar_pdf') }}"
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

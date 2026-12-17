@@ -1,0 +1,112 @@
+:root {
+    --tinta: #1F4D36;
+    --hoja: #5E9B3C;
+    --maiz: #E0A526;
+    --rio: #2F6F8F;
+    --ciruela: #8A4B7C;
+    --fondo: #F2F5EF;
+    --borde: #DCE5D8;
+    --texto: #26332B;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.barra-superior { background: var(--tinta); }
+.barra-superior .navbar-text { color: #C9DCC9; }
+.marca { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.25rem; }
+
+.titulo-pagina {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    color: var(--tinta);
+    font-size: 1.9rem;
+}
+
+.subtitulo {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--tinta);
+    margin-bottom: 1rem;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+}
+
+.panel label { font-size: .85rem; font-weight: 600; color: var(--tinta); margin-bottom: .25rem; }
+.ayuda { font-size: .8rem; color: #6C7A70; }
+
+.btn-primario { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.btn-primario:hover, .btn-primario:focus { background: #163828; border-color: #163828; color: #fff; }
+.custom-select:focus, .form-control:focus, .btn:focus {
+    border-color: var(--hoja);
+    box-shadow: 0 0 0 .2rem rgba(94, 155, 60, .3);
+}
+
+/* Tarjetas de indicadores */
+.kpi {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-left: 6px solid var(--tinta);
+    border-radius: 6px;
+    padding: 1rem 1.15rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.kpi-verde { border-left-color: var(--hoja); }
+.kpi-maiz { border-left-color: var(--maiz); }
+.kpi-rio { border-left-color: var(--rio); }
+.kpi-ciruela { border-left-color: var(--ciruela); }
+.kpi-etiqueta { font-size: .85rem; color: #5B6B62; font-weight: 500; }
+.kpi-valor {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--tinta);
+    margin: .15rem 0;
+}
+.kpi-nota { font-size: .8rem; color: #6C7A70; }
+
+/* Gráficos */
+.caja-grafico { position: relative; height: 320px; }
+
+/* Tabla */
+.buscador { max-width: 420px; }
+.tabla-datos thead th {
+    background: var(--tinta);
+    color: #fff;
+    border: 0;
+    font-size: .82rem;
+    white-space: nowrap;
+}
+.tabla-datos td { font-size: .85rem; vertical-align: middle; white-space: nowrap; }
+.badge-completada { background: #DDEFD3; color: #2D5A17; }
+.badge-cancelada { background: #F3D9E9; color: #7A2457; }
+.page-item.active .page-link { background: var(--tinta); border-color: var(--tinta); }
+.page-link { color: var(--tinta); }
+.page-link:hover { color: #163828; }
+
+.cargando {
+    position: fixed; inset: 0;
+    background: rgba(242, 245, 239, .6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2000;
+}
+.cargando.d-none { display: none !important; }
+
+.pie { font-size: .8rem; color: #6C7A70; border-top: 1px solid var(--borde); }
+
+@media (max-width: 575.98px) {
+    .titulo-pagina { font-size: 1.5rem; }
+    .kpi-valor { font-size: 1.6rem; }
+    .caja-grafico { height: 280px; }
+}

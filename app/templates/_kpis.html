@@ -1,0 +1,30 @@
+<div class="row">
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <article class="kpi kpi-verde">
+            <span class="kpi-etiqueta">Operaciones completadas</span>
+            <strong class="kpi-valor" id="kpi-completadas">{{ '{:,}'.format(kpis.completadas) }}</strong>
+            <span class="kpi-nota" id="kpi-completadas-nota">de {{ '{:,}'.format(kpis.total_operaciones) }} despachos</span>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <article class="kpi kpi-maiz">
+            <span class="kpi-etiqueta">Total de ingresos</span>
+            <strong class="kpi-valor" id="kpi-ingresos">$ {{ '{:,.2f}'.format(kpis.ingresos) }}</strong>
+            <span class="kpi-nota">kilos × precio unitario</span>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <article class="kpi kpi-rio">
+            <span class="kpi-etiqueta">Margen bruto</span>
+            <strong class="kpi-valor" id="kpi-margen">$ {{ '{:,.2f}'.format(kpis.margen_bruto) }}</strong>
+            <span class="kpi-nota" id="kpi-margen-pct">{{ '{:.1f}'.format(kpis.margen_pct) }} % de los ingresos</span>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-3 mb-3">
+        <article class="kpi kpi-ciruela">
+            <span class="kpi-etiqueta">Porcentaje de cancelaciones</span>
+            <strong class="kpi-valor" id="kpi-cancel">{{ '{:.2f}'.format(kpis.cancelaciones_pct) }} %</strong>
+            <span class="kpi-nota" id="kpi-cancel-nota">{{ '{:,}'.format(kpis.canceladas) }} despachos cancelados</span>
+        </article>
+    </div>
+</div>
